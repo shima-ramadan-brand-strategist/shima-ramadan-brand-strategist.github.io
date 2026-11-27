@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaimaa Ramadan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a senior brand manager's studio portfolio, confident and quiet
+   IDEA   the printed portfolio deck, set as a Swiss editorial site: heavy tight type, big numbers, full-bleed work
+   PICTURE her name set huge as the hero, then a full-bleed reel of the identities she shipped
+   COLOUR paper white, ink black; colour comes only from the work itself
+   TYPE   Inter Tight 800 display + Inter Tight 400/500 text; IBM Plex Sans Arabic for Arabic taglines
+   LAYOUT name across the full width, role and statement in a row under it, reel beneath; phone stacks name, reel, text */
+:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#0d0d0c);--ink:light-dark(#111111,#f3f3ef);--soft:light-dark(#5e5e5b,#a6a6a1);--line:light-dark(#dcdcd7,#2b2b29);--card:light-dark(#efefeb,#1a1a18);--inv:light-dark(#111111,#f3f3ef);--invink:light-dark(#fafaf8,#0d0d0c);--invsoft:light-dark(#a3a3a0,#5e5e5b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 'Inter Tight',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding-block:clamp(56px,8vw,128px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1600px;margin-inline:auto}
+.lbl{font-size:15px;font-weight:700;margin:0 0 14px}
+.soft{color:var(--soft)}
+.ar{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.stuck{border-bottom-color:var(--line)}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.4px;text-decoration:none}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;padding:10px 0;display:inline-block}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px 'Inter Tight',Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,72px);padding-bottom:0}
+.name{font-weight:800;font-size:clamp(56px,10.2vw,184px);line-height:.86;letter-spacing:-.055em;margin:0;white-space:nowrap}
+.name span{display:inline}
+.name i{font-style:normal;display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.name span:nth-child(2) i{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(.35em);opacity:0}}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,48px)}
+.intro .role{font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.2;letter-spacing:-.4px;margin:0}
+.intro p{margin:0}
+.avail{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px color-mix(in srgb,#1f9d55 22%,transparent)}
+
+/* reel */
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scroll-padding-inline:max(5vw,16px);scrollbar-width:thin}
+.reel figure{flex:0 0 min(72vw,1040px);margin:0;scroll-snap-align:start;cursor:pointer}
+.reel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--card)}
+.reel figcaption{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding-top:10px}
+.reel figcaption b{font-weight:700}
+.reelbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px) 0}
+.arrows{display:flex;gap:8px}
+.arrows button{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+
+/* statement */
+.stmt{background:var(--inv);color:var(--invink)}
+.stmt .lbl{color:var(--invink)}
+.stmt h2{font-weight:800;font-size:clamp(38px,6.2vw,104px);line-height:1;letter-spacing:-.045em;margin:0;max-width:16ch;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,7vw,112px);border-top:1px solid color-mix(in srgb,var(--invink) 22%,transparent);padding-top:28px}
+.stats b{display:block;font-size:clamp(44px,5.4vw,88px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.stats span{font-size:15px;color:var(--invsoft);display:block;margin-top:8px;max-width:20ch}
+
+/* work */
+.sechead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.num{font-weight:800;font-size:clamp(80px,11vw,190px);line-height:.8;letter-spacing:-.06em}
+.sechead h2{font-weight:800;font-size:clamp(34px,4.4vw,72px);letter-spacing:-.04em;line-height:1;margin:0 0 6px}
+.sechead p{margin:10px 0 0;max-width:60ch}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr) 44px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .25s}
+.row:hover{padding-inline:12px}
+.row .n{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+.row .t{font-weight:800;font-size:clamp(28px,3.2vw,52px);letter-spacing:-.04em;line-height:1}
+.row .s,.row .sc{font-size:15px;color:var(--soft)}
+.row .go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:18px;background:none;color:var(--ink);cursor:pointer}
+.row:hover .go{background:var(--ink);color:var(--bg)}
+.row .th{display:none}
+.peek{position:fixed;left:0;top:0;width:min(420px,32vw);aspect-ratio:16/10;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .2s,transform .2s;overflow:hidden;background:var(--card)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.gap{height:clamp(56px,8vw,120px)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(32px,5vw,64px)}
+.about h2{grid-column:1/-1;font-weight:800;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.04em;margin:0;max-width:22ch;text-wrap:balance}
+.portrait{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1)}
+.bio p{margin:0 0 16px;max-width:60ch}
+.tl{list-style:none;margin:0 0 32px;padding:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .d{color:var(--soft);white-space:nowrap}
+.tl b{display:block;font-size:16px}
+.tl span{color:var(--soft)}
+
+/* expertise + approach */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(32px,4vw,56px)}
+.three h3,.steps h3{font-size:22px;font-weight:700;letter-spacing:-.3px;margin:0 0 10px;padding-top:18px;border-top:2px solid var(--ink)}
+.three ul{list-style:none;margin:0;padding:0;color:var(--soft);line-height:1.8}
+.bighead{font-weight:800;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.04em;margin:0;max-width:24ch;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,56px);counter-reset:s}
+.steps div{counter-increment:s}
+.steps h3::before{content:counter(s,decimal-leading-zero);display:block;font-size:15px;color:var(--soft);margin-bottom:8px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
+.tint{background:var(--card)}
+
+/* more */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.more img{aspect-ratio:16/9;object-fit:cover;width:100%;background:var(--card)}
+.more b{display:block;margin-top:12px;font-size:20px;letter-spacing:-.3px}
+.more span{color:var(--soft);font-size:15px}
+
+/* contact */
+.contact{background:var(--inv);color:var(--invink)}
+.contact .huge{font-weight:800;font-size:clamp(72px,15vw,260px);line-height:.85;letter-spacing:-.06em;margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,6vw,96px)}
+.cgrid div{border-top:1px solid color-mix(in srgb,var(--invink) 22%,transparent);padding-top:18px}
+.cgrid .lbl{color:var(--invsoft);font-weight:600}
+.cgrid a,.cgrid p{font-size:clamp(18px,1.6vw,22px);font-weight:600;margin:0;text-decoration:none;overflow-wrap:anywhere}
+.cgrid a:hover{text-decoration:underline}
+.copy{margin-top:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--invink);background:none;color:var(--invink);font:600 14px 'Inter Tight',Arial,sans-serif;cursor:pointer}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
+
+/* case dialog */
+dialog{width:min(1280px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,10,10,.72)}
+.cs-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.cs-top .btn{min-height:40px;padding:0 16px}
+.cs-hero{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--card)}
+.cs-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);padding:clamp(20px,4vw,48px)}
+.cs-body h3{font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.045em;line-height:.95;margin:0 0 10px}
+.cs-body .tag{font-size:clamp(20px,2vw,26px);font-weight:600;font-style:italic;margin:18px 0 0;letter-spacing:-.3px}
+.cs-meta p{margin:0 0 20px}
+.cs-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 clamp(20px,4vw,48px) clamp(20px,4vw,48px)}
+.cs-pair img{aspect-ratio:16/9;object-fit:cover;width:100%;background:var(--card)}
+
+@media(max-width:900px){
+ .nav ul{display:none}
+ .intro{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{grid-template-columns:44px minmax(0,1fr) 44px}
+ .row .s,.row .sc{display:none}
+ .row .th{display:block;grid-column:1/-1;aspect-ratio:16/9;width:100%;object-fit:cover;margin-top:6px}
+ .about{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ .about .tlcol{grid-column:1/-1}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cs-body{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .name{white-space:normal;font-size:clamp(56px,19vw,130px)}
+ .name span{display:block}
+}
+@media(max-width:600px){
+ .reel figure{flex-basis:86vw}
+ .about{grid-template-columns:minmax(0,1fr)}
+ .portrait{max-width:360px}
+ .steps,.more,.cgrid{grid-template-columns:minmax(0,1fr)}
+ .sechead{grid-template-columns:minmax(0,1fr)}
+ .cs-pair{grid-template-columns:minmax(0,1fr)}
+}
+/* motion */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+#prog{position:fixed;left:0;top:0;right:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;z-index:40;pointer-events:none}
+.nav{transition:border-color .2s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.nav.hide{transform:translateY(-105%)}
+.reel .im{overflow:hidden;aspect-ratio:16/9;background:var(--card)}
+.reel .im img{width:100%;height:100%;aspect-ratio:auto;will-change:transform}
+.w{display:inline-block}
+.ch{display:inline-block;will-change:transform}
+.mag{will-change:transform}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#prog{display:none}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top">Shaimaa Ramadan</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn" href="#contact">Start a project</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1 class="name"><span><i>Shaimaa</i> </span><span><i>Ramadan.</i></span></h1>
+    <div class="intro">
+      <p class="role">Brand Manager &amp; Brand Strategist at Roar Agency</p>
+      <p class="soft">I lead branding projects for clients across the Saudi market, from the first discovery call to strategy, creative direction and final delivery. The goal is always the same: brands that know exactly who they are.</p>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Available for freelance</p>
+    </div>
+  </div>
+</header>
+
+<section aria-label="Selected identities">
+  <div class="reel" id="reel"></div>
+  <div class="reelbar wrap">
+    <span class="soft" style="font-size:15px">Selected identities delivered at Roar. Open any project for the full case.</span>
+    <div class="arrows"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
+  </div>
+</section>
+
+<section class="band stmt" style="margin-top:clamp(56px,8vw,120px)">
+  <div class="wrap">
+    <p class="lbl">Personal brand statement</p>
+    <h2>Bringing clarity to brands through strategy, direction, and thoughtful creative thinking.</h2>
+    <div class="stats">
+      <div><b>07</b><span>designers managed and mentored in the branding team</span></div>
+      <div><b>10</b><span>brand strategies and identities in this portfolio</span></div>
+      <div><b>KSA</b><span>main market served, end to end</span></div>
+      <div><b>2023</b><span>leading the Branding Department at Roar since December</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="work">
+  <section class="band wrap">
+    <div class="sechead"><span class="num">01.</span><div><h2>Brand Strategy</h2><p class="soft">Pre-branding strategy: positioning, audience, competitors, personality, messaging and the direction the identity is built on.</p></div></div>
+    <ul class="rows" id="rows-s"></ul>
+    <div class="gap"></div>
+    <div class="sechead"><span class="num">02.</span><div><h2>Brand Identity</h2><p class="soft">Identity projects delivered by the Roar branding team, managed from client brief to final delivery.</p></div></div>
+    <ul class="rows" id="rows-i"></ul>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <h2 class="bighead">More work on Behance.</h2>
+      <div class="more">
+        <a href="https://www.behance.net/shimaakora" style="text-decoration:none"><img src="img/fryzzle.jpg" alt="Fryzzle fried chicken brand identity" loading="lazy"><b>Fryzzle</b><span>Fried chicken, F&amp;B</span></a>
+        <a href="https://www.behance.net/shimaakora" style="text-decoration:none"><img src="img/nasmark.jpg" alt="Nas Mark brand identity" loading="lazy"><b>Nas Mark</b><span>Marketing services</span></a>
+        <a href="https://www.behance.net/shimaakora" style="text-decoration:none"><img src="img/darcedar.jpg" alt="Dar Cedar furniture brand identity" loading="lazy"><b>Dar Cedar</b><span>Furniture</span></a>
+      </div>
+      <p class="soft" style="margin:28px 0 0">Also on Behance: Coated, Wafi Poultry and Logofolio 2024.</p>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="about">
+        <h2>I work where strategy meets creativity, turning business goals into clear brand directions.</h2>
+        <img class="portrait" src="img/portrait.jpg" alt="Black-and-white portrait of Shaimaa Ramadan">
+        <div class="bio">
+          <p>I’m a Brand Manager and emerging Brand Strategist based in Damietta, Egypt. At Roar Agency I lead the Branding Department and a team of seven designers, and I take projects for clients across the Saudi market from discovery and strategy to creative direction and final delivery.</p>
+          <p>My work covers positioning, messaging, naming, tone of voice and visual identity. I run client meetings, present strategic and creative directions, manage feedback, and make sure what the designers deliver stays true to the strategy.</p>
+          <p class="soft">My background is in accounting, which keeps me close to the business side of every brand decision.</p>
+        </div>
+        <div class="tlcol">
+          <p class="lbl">Experience</p>
+          <ul class="tl">
+            <li><span class="d">Dec 2023 – now</span><div><b>Brand Manager &amp; Brand Strategist</b><span>Roar Agency, Branding Department</span></div></li>
+            <li><span class="d">Sep – Dec 2023</span><div><b>Sales Officer</b><span>Delta Development</span></div></li>
+            <li><span class="d">2021 – 2022</span><div><b>Summer Trainee</b><span>Olympia Sports Club</span></div></li>
+          </ul>
+          <p class="lbl">Education</p>
+          <ul class="tl">
+            <li><span class="d">2023</span><div><b>B.Com, Accounting (English Section)</b><span>Damietta University, Very Good</span></div></li>
+            <li><span class="d">Course</span><div><b>Brand Strategy</b><span>Shu’eir School</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="three">
+        <div><h3>Brand strategy</h3><ul><li>Positioning</li><li>Research</li><li>Audience &amp; competitor analysis</li><li>Messaging &amp; tone of voice</li><li>Naming</li></ul></div>
+        <div><h3>Brand management</h3><ul><li>Creative direction</li><li>Visual identity</li><li>Team leadership</li><li>Project management</li></ul></div>
+        <div><h3>Client &amp; business</h3><ul><li>Client discovery</li><li>Consultation &amp; presentations</li><li>Relationship management</li><li>Business development</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="approach">
+    <div class="wrap">
+      <h2 class="bighead">Effective branding starts with understanding the business, before its visual expression.</h2>
+      <div class="steps">
+        <div><h3>Understand</h3><p>The business, its goals and the real problem behind the brief.</p></div>
+        <div><h3>Audience</h3><p>Who the brand speaks to, and what they value.</p></div>
+        <div><h3>Market</h3><p>Competitors, category codes and the open space.</p></div>
+        <div><h3>Position</h3><p>A clear, ownable place in the market.</p></div>
+        <div><h3>Direct</h3><p>Insights translated into a creative direction the team can build.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <p class="lbl" style="color:var(--invsoft)">Have a brand that needs clarity?</p>
+    <h2 class="huge">Let’s talk.</h2>
+    <div class="cgrid">
+      <div><p class="lbl">Email</p><p id="mail">shimaakora13@gmail.com</p><button class="copy" id="copy">Copy email</button></div>
+      <div><p class="lbl">Phone / WhatsApp</p><a href="https://wa.me/201550203077">+20 155 020 3077</a></div>
+      <div><p class="lbl">Behance</p><a href="https://www.behance.net/shimaakora">behance.net/shimaakora</a></div>
+      <div><p class="lbl">LinkedIn</p><a href="https://www.linkedin.com/in/shima-ramadan-091ba0281/">Shima Ramadan</a></div>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Shaimaa Ramadan</span><span>Brand Manager &amp; Brand Strategist, Egypt</span></footer>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+<dialog id="case" aria-labelledby="cs-title" data-lenis-prevent>
+  <div class="cs-top"><span class="soft" id="cs-count" style="font-size:15px"></span><div style="display:flex;gap:8px"><button class="btn ghost" id="cs-prev">Previous</button><button class="btn ghost" id="cs-next">Next</button><button class="btn" id="cs-close">Close</button></div></div>
+  <img class="cs-hero" id="cs-hero" alt="">
+  <div class="cs-body">
+    <div><h3 id="cs-title"></h3><p class="soft" id="cs-sector"></p><p class="tag" id="cs-tag"></p></div>
+    <div class="cs-meta"><p id="cs-desc"></p><p class="lbl">Scope</p><p class="soft" id="cs-scope"></p><p class="lbl">Role</p><p class="soft" id="cs-role"></p></div>
+  </div>
+  <div class="cs-pair"><img id="cs-a" alt=""><img id="cs-b" alt=""></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const RS='Brand strategy, Roar Agency';
+const RI='Brand management and creative direction, Roar Agency team project';
+const P=[
+ {k:'bigmatt',g:'s',t:'Big Matt',s:'Premium smash burgers, F&B, Riyadh',d:'Brand and market strategy for an American-style smash-burger brand entering Riyadh’s crowded premium burger scene, built around flavour control, consistent quality and a character-led experience.',sc:'Competitor analysis, audience personas, archetype, USP and positioning, mascot role, KPIs, 7Ps action plan',r:RS,tag:'“Smash the American Way.”'},
+ {k:'mahood',g:'s',t:'Mahood',s:'Traditional Saudi menswear',d:'Strategy for a Saudi clothing brand built on one idea: a philosophy of balance between heritage and modernity, with authenticity, quality and sustainability as its values.',sc:'Values, ideal customer, USP, positioning, personality, tone of voice, messaging, visual direction',r:RS,tag:'كل قطعة، قصة من تراثنا',ar:1},
+ {k:'douven',g:'s',t:'Douven',s:'Custom pastries and sweets, B2B, KSA',d:'Strategy to launch a premium B2B pastry brand serving hospitality and corporate clients with fully customized sweets, against established names in the market.',sc:'Market study, competitor analysis, brand architecture, Creator archetype, positioning, tone and messaging',r:RS,tag:'“Every bite is a story unfolding.”'},
+ {k:'gharbi',g:'s',t:'Al Gharbi',s:'Food products, FMCG, KSA',d:'Strategy for a Saudi food company that grew from one home-made spice blend in 2015 to more than 200 products across spices, nuts and legumes.',sc:'Purpose, vision and mission, audience segments, personality, tone of voice, key messages, positioning',r:RS,tag:'الغربي... جودة تغنيك',ar:1},
+ {k:'awtad',g:'i',t:'Awtad',s:'Steel structures, construction',d:'An identity inspired by the rhythm of steel structures: beams, layers and precise detail, built on strength, trust and engineering accuracy.',sc:'Logo, visual system, typography, hoardings and signage, print',r:RI,tag:'“Strength in every detail.”'},
+ {k:'orla',g:'i',t:'ORLA',s:'Gourmet burger house, F&B',d:'A premium burger identity that moves beyond fast-food aesthetics, with a minimal geometric mark, a deep rich palette, refined typography and cinematic art direction.',sc:'Logo, palette and type, interior signage, uniforms, social',r:RI,tag:'“Premium, savored, crafted flavors.”'},
+ {k:'maz',g:'i',t:'Maz',s:'Maritime services, KSA',d:'A maritime brand where nautical heritage, from anchors and rope to the sea itself, meets modern digital touchpoints.',sc:'Logo, brand voice, app and digital, stationery, outdoor',r:RI,tag:'“Every journey starts with trust.”'},
+ {k:'rad',g:'i',t:'Rad Holding',s:'Family holding company, KSA',d:'An identity for a family holding company whose strength comes from one root: eight members under one vision, led by the father as a symbol of wisdom and continuity.',sc:'Logo concept and construction, brand values, stationery, corporate applications',r:RI,tag:''},
+ {k:'laterra',g:'i',t:'La Terra',s:'Furniture and interiors, Egypt',d:'A refined identity for a furniture brand balancing comfort and architectural elegance.',sc:'Logo, palette, art direction, stationery, campaign',r:RI,tag:'“Elevating your space, enriching your life.”'},
+ {k:'lsh',g:'i',t:'LSH Spa',s:'Wellness and spa',d:'A calm, natural identity for a spa where every detail is designed as a quiet escape.',sc:'Logo system, palette, typography, campaign and social, signage',r:RI,tag:'“Self-care is the first step to care.”'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=(p,i)=>`<li class="row" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.t)} case study"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(p.t)}</span><span class="s">${esc(p.s)}</span><span class="sc">${esc(p.sc)}</span><span class="go" aria-hidden="true">↗</span><img class="th" src="img/${p.k}.jpg" alt="" loading="lazy"></li>`;
+document.getElementById('rows-s').innerHTML=P.map((p,i)=>p.g==='s'?row(p,i):'').join('');
+document.getElementById('rows-i').innerHTML=P.map((p,i)=>p.g==='i'?row(p,i):'').join('');
+const reel=document.getElementById('reel');
+reel.innerHTML=P.map((p,i)=>p.g==='i'?`<figure data-i="${i}"><div class="im"><img src="img/${p.k}.jpg" alt="${esc(p.t)} brand identity" ${i>5?'loading="lazy"':''}></div><figcaption><b>${esc(p.t)}</b><span class="soft">${esc(p.s)}</span></figcaption></figure>`:'').join('');
+const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left:d*(f?f.offsetWidth+12:600),behavior:'smooth'});};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+reel.tabIndex=0;
+
+const dlg=document.getElementById('case');let cur=0;
+const $=id=>document.getElementById(id);
+const show=i=>{cur=(i+P.length)%P.length;const p=P[cur];
+ $('cs-hero').src=`img/${p.k}.jpg`;$('cs-hero').alt=`${p.t} key visual`;
+ $('cs-a').src=`img/${p.k}-1.jpg`;$('cs-a').alt=`${p.t} application`;$('cs-b').src=`img/${p.k}-2.jpg`;$('cs-b').alt=`${p.t} application`;
+ $('cs-title').textContent=p.t;$('cs-sector').textContent=p.s;$('cs-desc').textContent=p.d;$('cs-scope').textContent=p.sc;$('cs-role').textContent=p.r;
+ const tg=$('cs-tag');tg.textContent=p.tag;tg.className=p.ar?'tag ar':'tag';tg.dir=p.ar?'rtl':'ltr';tg.style.textAlign='start';
+ $('cs-count').textContent=`${p.g==='s'?'Brand strategy':'Brand identity'} · ${cur+1} of ${P.length}`;
+ dlg.scrollTop=0;
+ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.fromTo('#cs-hero',{clipPath:'inset(0 0 100% 0)',scale:1.06},{clipPath:'inset(0 0 0% 0)',scale:1,duration:1,ease:'power4.out'});
+  gsap.fromTo('.cs-body h3, .cs-body p, .cs-pair img',{y:24,opacity:0},{y:0,opacity:1,duration:.7,stagger:.04,delay:.15,ease:'power3.out'});
+ }};
+const open=i=>{show(i);if(!dlg.open){window.__lenis?.stop();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
+dlg.addEventListener('close',()=>window.__lenis?.start());
+$('cs-close').onclick=()=>dlg.close();
+$('cs-prev').onclick=()=>show(cur-1);
+$('cs-next').onclick=()=>show(cur+1);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t&&!dlg.contains(t))open(+t.dataset.i);});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.row');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+t.dataset.i);}});
+
+const peek=$('peek'),pimg=peek.querySelector('img');
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine){document.querySelectorAll('.row').forEach(r=>{
+ r.addEventListener('mouseenter',()=>{pimg.src=`img/${P[+r.dataset.i].k}.jpg`;peek.classList.add('on');});
+ r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+ r.addEventListener('mousemove',e=>{peek.style.left=(e.clientX+Math.min(260,innerWidth*.18))+'px';peek.style.top=e.clientY+'px';});});}
+
+const nav=$('nav');let lastY=0;
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('stuck',y>8);nav.classList.toggle('hide',y>lastY&&y>420&&!dlg.open);lastY=y;};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Email copied';}catch(e){b.textContent='Select the address to copy';}setTimeout(()=>b.textContent='Copy email',2200);};
+}
+</script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM&&window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ const E='power3.out';
+ // smooth scroll
+ if(window.Lenis){
+  const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+  window.__lenis=lenis;
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');const el=h==='#top'?0:document.querySelector(h);if(el!==null){e.preventDefault();lenis.scrollTo(el,{offset:h==='#top'?0:-72,duration:1.6});}}));
+ }
+ // split helpers
+ const words=el=>{const t=el.textContent.trim().split(/\s+/);el.innerHTML=t.map(w=>`<span class="w">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ');return el.querySelectorAll('.w');};
+ const chars=el=>{const t=el.textContent;el.setAttribute('aria-label',t);el.innerHTML=[...t].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true">${c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('');return el.querySelectorAll('.ch');};
+ // reading progress
+ gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ // hero
+ gsap.from('.intro > *',{y:28,opacity:0,duration:1,stagger:.1,delay:.35,ease:E});
+ gsap.from('.reel figure',{y:70,opacity:0,duration:1.2,stagger:.08,delay:.45,ease:E});
+ gsap.to('.name',{yPercent:-22,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.utils.toArray('.reel .im img').forEach(im=>gsap.fromTo(im,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:'#reel',start:'top bottom',end:'bottom top',scrub:true}}));
+ // statement: words light up as you read
+ const sw=words(document.querySelector('.stmt h2'));
+ gsap.fromTo(sw,{opacity:.14},{opacity:1,stagger:.06,ease:'none',scrollTrigger:{trigger:'.stmt h2',start:'top 82%',end:'bottom 48%',scrub:true}});
+ // counting stats
+ document.querySelectorAll('.stats b').forEach(b=>{const v=parseInt(b.textContent,10);if(isNaN(v))return;const len=b.textContent.length;const o={n:v>1000?v-12:0};
+  gsap.to(o,{n:v,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 88%'},onUpdate:()=>{b.textContent=String(Math.round(o.n)).padStart(len,'0');}});});
+ gsap.from('.stats > div',{y:40,opacity:0,duration:1,stagger:.08,ease:E,scrollTrigger:{trigger:'.stats',start:'top 88%'}});
+ // section heads + rows
+ gsap.utils.toArray('.sechead').forEach(h=>{
+  gsap.from(h.querySelector('.num'),{xPercent:-25,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 86%'}});
+  gsap.from(h.querySelector('div'),{y:30,opacity:0,duration:1,delay:.1,ease:E,scrollTrigger:{trigger:h,start:'top 86%'}});});
+ gsap.utils.toArray('.rows').forEach(r=>gsap.from(r.children,{y:44,opacity:0,duration:.9,stagger:.07,ease:E,scrollTrigger:{trigger:r,start:'top 88%'}}));
+ // headings and groups
+ gsap.utils.toArray('.bighead, .about h2').forEach(h=>gsap.from(words(h),{yPercent:60,opacity:0,duration:1,stagger:.035,ease:E,scrollTrigger:{trigger:h,start:'top 88%'}}));
+ gsap.utils.toArray('.steps, .three, .more, .tl, .bio').forEach(g=>gsap.from(g.children,{y:36,opacity:0,duration:.9,stagger:.08,ease:E,scrollTrigger:{trigger:g,start:'top 88%'}}));
+ // image reveals
+ gsap.utils.toArray('.portrait, .more img').forEach(im=>gsap.fromTo(im,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.4,ease:'power4.out',scrollTrigger:{trigger:im,start:'top 88%'}}));
+ gsap.fromTo('.portrait',{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'.portrait',start:'top bottom',end:'bottom top',scrub:true}});
+ // contact
+ const hc=chars(document.querySelector('.huge'));
+ gsap.from(hc,{yPercent:110,opacity:0,duration:1.1,stagger:.035,ease:'power4.out',scrollTrigger:{trigger:'.contact',start:'top 72%'}});
+ gsap.from('.cgrid > div',{y:36,opacity:0,duration:.9,stagger:.08,ease:E,scrollTrigger:{trigger:'.cgrid',start:'top 92%'}});
+ // magnetic buttons on fine pointers
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.btn, .arrows button, .copy').forEach(b=>{b.classList.add('mag');
+   b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.3,duration:.4,ease:'power2.out'});});
+   b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));});
+ }
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
